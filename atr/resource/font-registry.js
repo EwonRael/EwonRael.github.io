@@ -23,6 +23,18 @@ window.ATR_FONTS = {
     "status": "free",
     "funding": 0
   },
+  "NewsprintGothicATR-Lightline": {
+    "catalogueName": "Newsprint Gothic Lightline",
+    "family": "Newsprint Gothic",
+    "menuFamily": "Newsprint Gothic ATR",
+    "style": "Lightline",
+    "weight": 300,
+    "width": 5,
+    "indexName": "Newsprint Gothic Lightline",
+    "released": "2026-11-26",
+    "status": "paid",
+    "funding": 10000
+  },
   "NewsprintGothicATR-Article": {
     "catalogueName": "Newsprint Gothic Article",
     "family": "Newsprint Gothic",

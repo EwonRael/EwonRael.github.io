@@ -2,7 +2,7 @@
 <html>
 	<head>
 		<meta charset="utf-8">
-		<meta name="keywords" content="Newsprint Gothic, News Gothic, Franklin Gothic, Morris Fuller Benton">
+		<meta name="keywords" content="Newsprint Gothic, News Gothic, Franklin Gothic, Lightline Gothic, Morris Fuller Benton">
 		<title>Newsprint Gothic – American Type Revival</title>
 		<link rel="stylesheet" href="../../style.css"/>
 		<link rel="shortcut icon" href="../../Favicon.png">
@@ -40,7 +40,7 @@
 			<div id="filters">
 				<p><a href="../../" onclick="goTo(this.href); return false">Home</a>&nbsp;&rarr;&nbsp;<a id="status-crumb" href="../../#paid" onclick="goTo(this.href); return false">Paid Fonts</a>&nbsp;&rarr;&nbsp;Newsprint Gothic</p>
 			</div>
-			<div id="series-info" data-fonts="NewsprintGothicATR-Article,NewsprintGothicATR-Byline,NewsprintGothicATR-Headline">
+			<div id="series-info" data-fonts="NewsprintGothicATR-Lightline,NewsprintGothicATR-Article,NewsprintGothicATR-Byline,NewsprintGothicATR-Headline">
 				<h2 id="series-title" style="font-family: 'Newsprint Gothic ATR'">Newsprint Gothic</h2>
 				<div id="funding-bar">
 					<div id="funding-fill" style="--funded: 0%"></div>
@@ -50,9 +50,9 @@
 					<div id="funding-breakdown-inner"></div>
 				</div>
 				<div class="series-buttons">
-					<span class="style-info"><span class="info-extra"><b>Newsprint Gothic</b>&nbsp;| </span><span class="styles-hover" onmouseover="showInfo('<span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:400;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Article</span><span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:600;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Byline</span><span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:700;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Headline</span>')" onmouseleave="document.getElementById('infoBox').style.display = 'none'">3&nbsp;Styles</span>&nbsp;| $30&nbsp;USD</span>
+					<span class="style-info"><span class="info-extra"><b>Newsprint Gothic</b>&nbsp;| </span><span class="styles-hover" onmouseover="showInfo('<span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:300;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Lightline</span><span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:400;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Article</span><span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:600;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Byline</span><span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:700;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Headline</span>')" onmouseleave="document.getElementById('infoBox').style.display = 'none'">4&nbsp;Styles</span>&nbsp;| $40&nbsp;USD</span>
 					<div class="button-group">
-						<button class="buy-button" data-name="Newsprint Gothic" data-price="30" data-style="">Buy Font Family</button>
+						<button class="buy-button" data-name="Newsprint Gothic" data-price="40" data-style="">Buy Font Family</button>
 						<button class="download-button locked" data-download="download" aria-disabled="true">Download for Free</button>
 					</div>
 				</div>
@@ -60,6 +60,14 @@
 					<span id="series-ornament">&#x2767;</span>
 					<div class="line"></div>
 					<h2>Complete fonts in family:</h2>
+					<div class="style-sample" contenteditable="true" spellcheck="false" style="font-family: 'Newsprint Gothic ATR'; font-weight: 300"></div>
+					<div class="series-buttons" data-fonts="NewsprintGothicATR-Lightline" data-breakdown-name="Lightline">
+						<span class="style-info"><b><a href="lightline" onclick="goTo(this.href); return false" style="color: inherit; text-decoration: none">Newsprint Gothic Lightline</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;300</span>&nbsp;| $15.00&nbsp;USD</span>
+						<div class="button-group">
+							<button class="buy-button" data-name="Newsprint Gothic Lightline" data-price="15" data-style="lightline">Buy Font</button>
+							<button class="download-button locked" data-download="download?style=lightline" aria-disabled="true">Download for Free</button>
+						</div>
+					</div>
 					<div class="style-sample" contenteditable="true" spellcheck="false" style="font-family: 'Newsprint Gothic ATR'; font-weight: 400"></div>
 					<div class="series-buttons" data-fonts="NewsprintGothicATR-Article" data-breakdown-name="Article">
 						<span class="style-info"><b><a href="article" onclick="goTo(this.href); return false" style="color: inherit; text-decoration: none">Newsprint Gothic Article</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;400</span>&nbsp;| $15.00&nbsp;USD</span>
@@ -101,7 +109,7 @@
 				<div id="series-end">
 					<div class="line"></div>
 					<div class="series-buttons">
-						<button class="buy-button" data-name="Newsprint Gothic" data-price="30" data-style="">Buy Font Family</button>
+						<button class="buy-button" data-name="Newsprint Gothic" data-price="40" data-style="">Buy Font Family</button>
 						<button class="download-button locked" data-download="download" aria-disabled="true">Download for Free</button>
 					</div>
 					<img class="end-ornament" src="../../ordament.svg"/>
@@ -124,9 +132,10 @@
 		</script>
 		<script>
 			fetch("../../specimen-lines.json").then(r => r.json()).then(async lines => {
-				await Promise.all([document.fonts.load("400 96px \"Newsprint Gothic ATR\""), document.fonts.load("600 96px \"Newsprint Gothic ATR\""), document.fonts.load("700 96px \"Newsprint Gothic ATR\"")])
+				await Promise.all([document.fonts.load("300 96px \"Newsprint Gothic ATR\""), document.fonts.load("400 96px \"Newsprint Gothic ATR\""), document.fonts.load("600 96px \"Newsprint Gothic ATR\""), document.fonts.load("700 96px \"Newsprint Gothic ATR\"")])
 				const container = document.getElementById("series-cards")
 				const styles = [
+					{key: "NewsprintGothicATR-Lightline", weight: 300, name: "Newsprint Gothic Lightline"},
 					{key: "NewsprintGothicATR-Article", weight: 400, name: "Newsprint Gothic Article"},
 					{key: "NewsprintGothicATR-Byline", weight: 600, name: "Newsprint Gothic Byline"},
 					{key: "NewsprintGothicATR-Headline", weight: 700, name: "Newsprint Gothic Headline"}

@@ -48,6 +48,13 @@
 
 @font-face {
 	font-family: "Newsprint Gothic ATR";
+	src: url("Newsprint Gothic/NewsprintGothicATR-350-Lightline.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 300;
+}
+
+@font-face {
+	font-family: "Newsprint Gothic ATR";
 	src: url("Newsprint Gothic/NewsprintGothicATR-450-Article.woff2") format("woff2");
 	font-style: normal;
 	font-weight: 400;
@@ -873,12 +880,23 @@ strong:hover::before {
    blue of the sorting dropdown's highlight. */
 #info-family .family-member {
 	position: relative;
+	/* Hanging indent for the monospaced font-name list: every line moves
+	   right 3 letter widths, then the first line pulls back, so wrapped
+	   lines start indented while single-line names look unchanged. */
+	padding-left: 3ch;
+	text-indent: -3ch;
+}
+
+/* Test: italicize the name the dot marks. */
+#info-family .family-member.current {
+	font-style: italic;
 }
 
 #info-family .family-member.current::before {
 	content: "";
 	position: absolute;
-	right: 100%;
+	/* Stay at the left margin edge despite the padding-left above. */
+	right: calc(100% + 3ch);
 	/* Centred on the first line, even when the name wraps. */
 	top: 0.4em;
 	top: calc(0.5lh - 0.225em);
