@@ -23,14 +23,29 @@ fetch("specimen-lines.json").then(r => r.json()).then(async lines => {
             const available = parseFloat(style.width) - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
             if (available <= 0) return
             // Scale the whole waterfall with the card, including above its
-            // original desktop width, rather than stretching the tracking.
+            // original desktop width. Long lines are scaled down; short lines
+            // get tracking below so they still fill the card.
             span.style.fontSize = `${size * available / 296}px`
             span.style.letterSpacing = '0px'
             const range = document.createRange()
             range.selectNodeContents(span)
-            const width = range.getBoundingClientRect().width
+            let width = range.getBoundingClientRect().width
             if (width > available) {
                 span.style.fontSize = `${parseFloat(span.style.fontSize) * available / width}px`
+                width = range.getBoundingClientRect().width
+            }
+            // Short lines would otherwise leave a ragged gap on the right.
+            // Spread the remaining width through the tracking, as the family
+            // pages already do for their specimen waterfalls.
+            const characters = Array.from(span.textContent).length
+            if (characters > 1 && width < available) {
+                let spacing = (available - width) / characters
+                for (let pass = 0; pass < 4; pass++) {
+                    span.style.letterSpacing = `${spacing}px`
+                    const remaining = available - range.getBoundingClientRect().width
+                    if (Math.abs(remaining) < 0.05) break
+                    spacing += remaining / characters
+                }
             }
         })
     }

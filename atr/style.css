@@ -418,6 +418,11 @@ a.funding-row-name:hover::before {
 	max-width: 100%;
 }
 
+#series-about img.wide {
+	width: 1000px;
+	max-width: min(90vw, 100%);
+}
+
 #series-about p.caption {
 	font-family: "SilkRemingtonTypewriter";
 	margin: 30px auto;
@@ -895,8 +900,7 @@ strong:hover::before {
 #info-family .family-member.current::before {
 	content: "";
 	position: absolute;
-	/* Stay at the left margin edge despite the padding-left above. */
-	right: calc(100% + 3ch);
+	right: 100%;
 	/* Centred on the first line, even when the name wraps. */
 	top: 0.4em;
 	top: calc(0.5lh - 0.225em);
@@ -1226,6 +1230,17 @@ ul {
     height: auto;
     margin-bottom: 20px;
     padding-bottom: 15px;
+}
+
+/* Equal minimum height keeps the floated cards in strict rows: sub-pixel differences
+   in natural height otherwise let the next card slip into an earlier free slot.
+   At these widths fit() only scales lines down from the 296px target, so no card
+   can naturally exceed this; below 701px cards are one per row and are taller, so
+   the min-height is inert and the vw-based small-window rule is unaffected. */
+@media only screen and (min-width: 701px) {
+    #specimens div.specimen-live {
+        min-height: 604px;
+    }
 }
 
 .specimen-live span:last-child {
