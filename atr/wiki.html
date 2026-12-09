@@ -2,16 +2,20 @@
 <html>
 	<head>
 		<title>American Type Revival</title>
-		<link rel="stylesheet" href="style.css"/>
-		<link rel="stylesheet" href="table.css"/>
+		<link rel="stylesheet" href="family/eb-garamond.css">
+		<link rel="stylesheet" href="family/silk-remington-typewriter.css">
+		<link rel="stylesheet" href="resource/style.css">
+		<link rel="stylesheet" href="resource/table.css"/>
 		<link rel="shortcut icon" href="Favicon.png">
 		<link rel="icon" type="image/png" href="Favicon.png">
-		<script>document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('logo'),b=document.getElementById('infoBox'),t=document.querySelector('.matrix-table');if(l&&b)l.addEventListener('mousemove',e=>{b.style.top=(e.clientY+20)+'px';b.style.left=(e.clientX+10)+'px'});if(t){t.addEventListener('mouseover',e=>{const c=e.target.closest('td, th');t.querySelectorAll('.col-hover').forEach(el=>el.classList.remove('col-hover'));if(c&&c.cellIndex!==0)[...t.rows].forEach(r=>r.children[c.cellIndex]?.classList.add('col-hover'))});t.addEventListener('mouseleave',()=>t.querySelectorAll('.col-hover').forEach(el=>el.classList.remove('col-hover')))}});</script><meta name="viewport" content="width=device-width, initial-scale=0.75">
+		<script src="js/info-tooltip.js" defer></script>
+		<script src="js/wiki.js" defer></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta property="og:title" content="American Type Revival" />
 		<meta property="og:description" content="A font foundry specializing in high quality digitizations of historical American typefaces" />
 	</head>
 	<body>
-		<div id="logo" onmouseover="document.getElementById('infoBox').style.display = 'block'" onmouseleave="document.getElementById('infoBox').style.display = 'none'" onclick="location.href = './'"></div>
+		<a id="logo" data-info data-local-tooltip href="./" aria-label="Home"></a>
 
 		<div id="infoBox">
 			<div id="about-info">
@@ -98,7 +102,7 @@
 				<strong id="Makingsureitspublicdomain">Making sure it's public domain</strong><br>
 				Legally speaking it's basically impossible to run afoul when it comes to choosing source material. This is because in the US, letterforms are ineligible for copyright protection. As long as you are using analogue source material (literally the entire point of the project) no one can sue.
 			</p>
-			<p>That being said, it is possible to commit faux pas in the design world. You don't want to come off like you're actively competing with anyone. For this reason it's better to use public domain sources. These are sources from before <span><script>document.currentScript.parentElement.textContent = new Date().getFullYear() - 95;</script></span>. It's also better to use sources from the American Type Founders because they've gone defunct in 1993 and no longer exist as a company to be competing with. Try and have source material be at least one of those two things if not both.</p>
+			<p>That being said, it is possible to commit faux pas in the design world. You don't want to come off like you're actively competing with anyone. For this reason it's better to use public domain sources. These are sources from before <span id="public-domain-year"></span>. It's also better to use sources from the American Type Founders because they've gone defunct in 1993 and no longer exist as a company to be competing with. Try and have source material be at least one of those two things if not both.</p>
 			<p>Unfortunately there are ghouls (Monotype) that maintain trademark protection on certain font names, meaning fonts sometimes have to be misnamed in the metadata to comply with trademark law. This doesn't affect what can be used as source material, but it does effect <a href="#AvoidingMonotype">naming conventions in the metadata.</a></p>
 
 			<br><br>

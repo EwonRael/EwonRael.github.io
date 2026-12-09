@@ -1,0 +1,29 @@
+@font-face {
+	font-family: "SilkRemingtonTypewriter";
+	src: url("silk-remington-typewriter/SilkRemingtonTypewriter.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+
+.FF-silk-remington-typewriter-regular {
+	font-family: "SilkRemingtonTypewriter";
+	font-style: normal;
+	font-weight: 400;
+}
+
+@font-face {
+	font-family: "SilkRemingtonTypewriter";
+	src: url("silk-remington-typewriter/SilkRemingtonTypewriter-Italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 400;
+}
+
+
+
+.FF-silk-remington-typewriter-italic {
+	font-family: "SilkRemingtonTypewriter";
+	font-style: italic;
+	font-weight: 400;
+}

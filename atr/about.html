@@ -2,30 +2,26 @@
 <html>
 	<head>
 		<title>American Type Revival</title>
-		<link rel="stylesheet" href="style.css"/>
+		<link rel="stylesheet" href="family/eb-garamond.css">
+		<link rel="stylesheet" href="family/silk-remington-typewriter.css">
+		<link rel="stylesheet" href="resource/style.css">
 		<link rel="shortcut icon" href="Favicon.png">
 		<link rel="icon" type="../image/png" href="Favicon.png">
-		<script src="fade.js"></script>
-		<script>
-			onmousemove = function(e) {
-				const infoBox = document.getElementById("infoBox")
-				infoBox.style.top = (e.clientY + 20) + "px"
-				infoBox.style.left = (e.clientX + 10) + "px"
-			}
-		</script>
-		<meta name="viewport" content="width=device-width, initial-scale=0.75">
+
+		<script src="js/info-tooltip.js" defer></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta property="og:title" content="American Type Revival" />
 		<meta property="og:description" content="A font foundry specializing in high quality digitizations of historical American typefaces" />
 	</head>
 	<body class="about-page">
-		<div id="logo" class="home-link" onmouseover="document.getElementById('infoBox').style.display = 'block'" onmouseleave="document.getElementById('infoBox').style.display = 'none'" onclick="goTo('./')"></div>
+		<a id="logo" class="home-link" data-info href="./" aria-label="Home"></a>
 		<div id="infoBox">
 			<div id="about-info">
 				<p>Return to main page.</p>
 			</div>
 		</div>
 		<div id="header">
-			<h1><a href="./" onclick="goTo(this.href); return false">American Type Revival</a></h1>
+			<h1><a href="./">American Type Revival</a></h1>
 		</div>
 		<div id="body">
 			<h2><span class="small-caps">ATR</span> is an independent type foundry dedicated to making <a href="#model">accessible</a>, <a href="#research">historically accurate</a> revivals of late 19<span class="super">th</span> and early 20<span class="super">th</span> century American typefaces.</h2>

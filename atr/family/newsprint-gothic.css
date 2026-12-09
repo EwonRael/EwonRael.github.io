@@ -1,0 +1,59 @@
+@font-face {
+	font-family: "Newsprint Gothic ATR";
+	src: url("newsprint-gothic/NewsprintGothicATR-350-Lightline.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 300;
+}
+
+
+
+.FF-newsprint-gothic-lightline {
+	font-family: "Newsprint Gothic ATR";
+	font-style: normal;
+	font-weight: 300;
+}
+
+@font-face {
+	font-family: "Newsprint Gothic ATR";
+	src: url("newsprint-gothic/NewsprintGothicATR-450-Article.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+
+.FF-newsprint-gothic-article {
+	font-family: "Newsprint Gothic ATR";
+	font-style: normal;
+	font-weight: 400;
+}
+
+@font-face {
+	font-family: "Newsprint Gothic ATR";
+	src: url("newsprint-gothic/NewsprintGothicATR-650-Byline.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 600;
+}
+
+
+
+.FF-newsprint-gothic-byline {
+	font-family: "Newsprint Gothic ATR";
+	font-style: normal;
+	font-weight: 600;
+}
+
+@font-face {
+	font-family: "Newsprint Gothic ATR";
+	src: url("newsprint-gothic/NewsprintGothicATR-750-Headline.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 700;
+}
+
+
+
+.FF-newsprint-gothic-headline {
+	font-family: "Newsprint Gothic ATR";
+	font-style: normal;
+	font-weight: 700;
+}

@@ -49,7 +49,7 @@ function setupLockedButton(button) {
 	button.addEventListener("animationend", () => button.classList.remove("shake"))
 	button.addEventListener("click", () => {
 		if (!button.classList.contains("locked")) {
-			if (button.dataset.download) goTo(button.dataset.download)
+			if (button.dataset.download) openDownloadLicense(button)
 			return
 		}
 		button.classList.remove("shake")
@@ -58,14 +58,14 @@ function setupLockedButton(button) {
 		const row = button.closest(".series-buttons")
 		if (row.querySelector(".locked-message")) return
 		row.classList.add("has-locked-message")
-		const message = document.createElement("p")
+		const message = document.createElement(window.region.cuba ? "p" : "a")
 		message.className = "locked-message"
 		if (window.region.cuba) {
 			message.textContent = CUBA_MESSAGE
 			message.classList.add("static")
 		} else {
 			message.textContent = LOCKED_MESSAGE
-			message.addEventListener("click", () => goTo("../../about#model"))
+			message.href = "../../about#model"
 		}
 		row.append(message)
 		void message.offsetWidth
@@ -153,13 +153,7 @@ function renderBreakdown() {
 		const name = document.createElement(source ? "a" : "span")
 		name.className = "funding-row-name"
 		name.textContent = styleRow.dataset.breakdownName || styleRow.querySelector(".style-info b").textContent
-		if (source) {
-			name.href = source.getAttribute("href")
-			name.addEventListener("click", event => {
-				event.preventDefault()
-				goTo(name.href)
-			})
-		}
+		if (source) name.href = source.href
 		const track = document.createElement("div")
 		track.className = "funding-row-track"
 		const rowFill = document.createElement("div")

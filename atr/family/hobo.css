@@ -1,0 +1,29 @@
+@font-face {
+	font-family: "Hobo ATR";
+	src: url("hobo/HoboATR-450-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+
+.FF-hobo-regular {
+	font-family: "Hobo ATR";
+	font-style: normal;
+	font-weight: 400;
+}
+
+@font-face {
+	font-family: "Hobo ATR";
+	src: url("hobo/HoboATR-350-Light.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 300;
+}
+
+
+
+.FF-hobo-light {
+	font-family: "Hobo ATR";
+	font-style: normal;
+	font-weight: 300;
+}

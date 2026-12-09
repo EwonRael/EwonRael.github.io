@@ -1,0 +1,161 @@
+body {
+	--license-title-spacing: 8rem;
+	margin: 0;
+	padding: 0 clamp(36px, 8vw, 72px) clamp(24px, 7vw, 64px);
+	background: white;
+	color: #202020;
+}
+
+.license-page #logo {
+	--logo-title-offset: -44px;
+	position: sticky;
+	top: calc(50px - var(--logo-title-offset));
+	left: auto;
+	transform: translateY(var(--logo-title-offset));
+	margin-top: var(--license-title-spacing);
+	margin-bottom: -300px;
+	margin-left: max(calc(50% - 50vw - 200px), calc(50% - 700px));
+	opacity: 0.2;
+}
+
+main {
+	max-width: 68ch;
+	margin-inline: auto;
+	font: 16px/1.6 "SilkRemingtonTypewriter", monospace;
+	overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+	font-family: "EBGaramond", Georgia, serif;
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+.license-title {
+	margin: 0 0 var(--license-title-spacing);
+	text-align: center;
+}
+
+h1,
+.ornamented-title-phrase {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.2em;
+}
+
+h1 {
+	margin: 0;
+	font-size: clamp(34px, 7vw, 56px);
+	font-weight: 400;
+	text-align: center;
+}
+
+h2 {
+	margin: 1.5em 0 0.5em;
+	font-size: 25px;
+}
+
+h2 a {
+	position: relative;
+	top: 0;
+	transition: top 0.3s, opacity 0.3s;
+	display: inline-block;
+	text-decoration: none;
+}
+
+a {
+	color: inherit;
+}
+
+a:hover,
+h2 a:focus-visible {
+	color: #1f3f66;
+}
+
+h2 a:is(:hover, :focus-visible) {
+	top: -3px;
+	opacity: 0.8;
+}
+
+h2 a:is(:hover, :focus-visible)::before {
+	content: "☞" / "";
+	position: absolute;
+	top: 50%;
+	right: 100%;
+	margin-right: 10px;
+	transform: translateY(-50%);
+	color: #1f3f66;
+	opacity: 0.6;
+	font-size: max(25px, 1em);
+	font-weight: 400;
+	line-height: 1;
+}
+
+.copyright {
+	margin: 0 0 2em;
+	font-size: 14px;
+}
+
+.version,
+.end {
+	text-align: center;
+}
+
+.preamble {
+	font-family: "EBGaramond", Georgia, serif;
+}
+
+.license-page .preamble h2 {
+	margin-bottom: 0;
+	line-height: 1.5;
+}
+
+.license-page .preamble h2 + p {
+	margin-top: 0;
+}
+
+.version {
+	margin: 0.75em 0 0;
+}
+
+.title-ornament,
+.end {
+	color: #1f3f66;
+	font-family: "EBGaramond", Georgia, serif;
+}
+
+.title-ornament {
+	font-size: 0.66em;
+}
+
+.end {
+	margin: 1em 0 0;
+	font-size: 32px;
+}
+
+.license-clause {
+	margin-inline-start: 3ch;
+	text-indent: -3ch;
+}
+
+.plaintext-note {
+	text-align: center;
+}
+
+.plaintext-license {
+	padding-inline: clamp(12px, 3vw, 22px);
+}
+
+.plaintext-license main {
+	max-width: 76ch;
+	margin-block: 2rem;
+	font-size: 14px;
+}
+
+.plaintext-license pre {
+	font: inherit;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

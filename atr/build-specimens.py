@@ -14,13 +14,13 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent
 FONTS = {
-    'HoboATR-Regular': 'Hobo/HoboATR-450-Regular.woff2',
-    'HoboATR-Light': 'Hobo/HoboATR-350-Light.woff2',
-    'NewsprintGothicATR-Lightline': 'Newsprint Gothic/NewsprintGothicATR-350-Lightline.woff2',
-    'NewsprintGothicATR-Article': 'Newsprint Gothic/NewsprintGothicATR-450-Article.woff2',
-    'NewsprintGothicATR-Byline': 'Newsprint Gothic/NewsprintGothicATR-650-Byline.woff2',
-    'NewsprintGothicATR-Headline': 'Newsprint Gothic/NewsprintGothicATR-750-Headline.woff2',
-    'TiffanyGothicATR-Regular': 'Tiffany Gothic/TiffanyGothicATR-Regular.woff2',
+    'HoboATR-Regular': 'family/hobo/HoboATR-450-Regular.woff2',
+    'HoboATR-Light': 'family/hobo/HoboATR-350-Light.woff2',
+    'NewsprintGothicATR-Lightline': 'family/newsprint-gothic/NewsprintGothicATR-350-Lightline.woff2',
+    'NewsprintGothicATR-Article': 'family/newsprint-gothic/NewsprintGothicATR-450-Article.woff2',
+    'NewsprintGothicATR-Byline': 'family/newsprint-gothic/NewsprintGothicATR-650-Byline.woff2',
+    'NewsprintGothicATR-Headline': 'family/newsprint-gothic/NewsprintGothicATR-750-Headline.woff2',
+    'TiffanyGothicATR-Regular': 'family/tiffany-gothic/TiffanyGothicATR-Regular.woff2',
 }
 SIZES = [96, 72, 60, 48, 36, 30, 24, 18, 14, 12]
 

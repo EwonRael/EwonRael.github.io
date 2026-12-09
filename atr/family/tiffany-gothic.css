@@ -1,0 +1,27 @@
+@font-face {
+	font-family: "Tiffany Gothic ATR";
+	src: url("tiffany-gothic/TiffanyGothicATR-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+
+.FF-tiffany-gothic-regular {
+	font-family: "Tiffany Gothic ATR";
+	font-style: normal;
+	font-weight: 400;
+}
+
+@font-face {
+    font-family: "TiffanyGothicAlternateG";
+    src: url("tiffany-gothic/TiffanyGothicATR-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    unicode-range: U+0067;
+    font-feature-settings: "salt" 1;
+}
+
+.waterfall[data-font="Tiffany Gothic ATR"] span:is([data-size="24"], [data-size="18"], [data-size="14"], [data-size="12"]) {
+    font-family: "TiffanyGothicAlternateG", "Tiffany Gothic ATR";
+}

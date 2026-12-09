@@ -4,53 +4,57 @@
 		<meta charset="utf-8">
 		<meta name="keywords" content="Newsprint Gothic, News Gothic, Franklin Gothic, Lightline Gothic, Morris Fuller Benton">
 		<title>Newsprint Gothic – American Type Revival</title>
-		<link rel="stylesheet" href="../../style.css"/>
+		<link rel="stylesheet" href="../../family/eb-garamond.css">
+		<link rel="stylesheet" href="../../family/silk-remington-typewriter.css">
+		<link rel="stylesheet" href="../../family/newsprint-gothic.css">
+		<link rel="stylesheet" href="../../resource/style.css">
+		<link rel="stylesheet" href="../../resource/waterfalls.css">
 		<link rel="shortcut icon" href="../../Favicon.png">
 		<link rel="icon" type="image/png" href="../../Favicon.png">
-		<script src="../../fade.js"></script>
-		<script src="../../resource/font-registry.js"></script>
-		<script src="../../resource/timezone.js"></script>
-		<script src="../../resource/funding.js" defer></script>
-		<script src="../../resource/checkout.js" defer></script>
-		<script src="../../resource/fit-text.js" defer></script>
-		<script>
-			function showInfo(html) {
-				document.getElementById("info-text").innerHTML = html
-				document.getElementById("infoBox").style.display = "block"
-			}
-			onmousemove = function(e) {
-				const infoBox = document.getElementById("infoBox")
-				infoBox.style.top = (e.clientY + 20) + "px"
-				infoBox.style.left = (e.clientX + 10) + "px"
-			}
-		</script>
-		<meta name="viewport" content="width=device-width, initial-scale=0.75">
+
+		<script src="../../js/font-registry.js"></script>
+		<script src="../../js/timezone.js"></script>
+		<script src="../../js/pangrams.js" defer></script>
+		<script src="../../js/style-samples.js" defer></script>
+		<script src="../../js/series-waterfalls.js" defer></script>
+		<script src="../../js/funding.js" defer></script>
+		<script src="../../js/phone-detection.js" defer></script>
+		<script src="../../js/checkout.js" defer></script>
+		<script src="../../js/fit-text.js" defer></script>
+		<script src="../../js/info-tooltip.js" defer></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta property="og:title" content="Newsprint Gothic – American Type Revival" />
 		<meta property="og:description" content="A font foundry specializing in high quality digitizations of historical American typefaces" />
 	</head>
 	<body class="series-page">
-		<div id="logo" class="home-link" onmouseover="showInfo('Return to main page.')" onmouseleave="document.getElementById('infoBox').style.display = 'none'" onclick="goTo('../../')"></div>
+		<a id="logo" class="home-link" data-info href="../../" aria-label="Home"></a>
 		<div id="infoBox">
 			<div id="about-info">
 				<p id="info-text">Return to main page.</p>
 			</div>
 		</div>
+		<template id="family-tooltip">
+			<span class="family-tooltip-style FF-newsprint-gothic-lightline">Newsprint Gothic Lightline</span>
+			<span class="family-tooltip-style FF-newsprint-gothic-article">Newsprint Gothic Article</span>
+			<span class="family-tooltip-style FF-newsprint-gothic-byline">Newsprint Gothic Byline</span>
+			<span class="family-tooltip-style FF-newsprint-gothic-headline">Newsprint Gothic Headline</span>
+		</template>
 		<div id="header">
-			<h1><a href="../../" onclick="goTo(this.href); return false">American Type Revival</a></h1>
+			<h1><a href="../../">American Type Revival</a></h1>
 			<div id="filters">
-				<p><a href="../../" onclick="goTo(this.href); return false">Home</a>&nbsp;&rarr;&nbsp;<a id="status-crumb" href="../../#paid" onclick="goTo(this.href); return false">Paid Fonts</a>&nbsp;&rarr;&nbsp;Newsprint Gothic</p>
+				<p><a href="../../">Home</a>&nbsp;&rarr;&nbsp;<a id="status-crumb" href="../../#paid">Paid Fonts</a>&nbsp;&rarr;&nbsp;Newsprint Gothic</p>
 			</div>
 			<div id="series-info" data-fonts="NewsprintGothicATR-Lightline,NewsprintGothicATR-Article,NewsprintGothicATR-Byline,NewsprintGothicATR-Headline">
-				<h2 id="series-title" style="font-family: 'Newsprint Gothic ATR'">Newsprint Gothic</h2>
+				<h2 id="series-title" class="FF-newsprint-gothic-article">Newsprint Gothic</h2>
 				<div id="funding-bar">
-					<div id="funding-fill" style="--funded: 0%"></div>
+					<div id="funding-fill"></div>
 					<span id="funding-label">Funding: 0%</span>
 				</div>
 				<div id="funding-breakdown">
 					<div id="funding-breakdown-inner"></div>
 				</div>
 				<div class="series-buttons">
-					<span class="style-info"><span class="info-extra"><b>Newsprint Gothic</b>&nbsp;| </span><span class="styles-hover" onmouseover="showInfo('<span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:300;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Lightline</span><span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:400;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Article</span><span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:600;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Byline</span><span style=&quot;font-family:&quot;Newsprint Gothic ATR&quot;;font-weight:700;font-size:48px;line-height:1.1;margin:10px&quot;>Newsprint Gothic Headline</span>')" onmouseleave="document.getElementById('infoBox').style.display = 'none'">4&nbsp;Styles</span>&nbsp;| $40&nbsp;USD</span>
+					<span class="style-info"><span class="info-extra"><b>Newsprint Gothic</b>&nbsp;| </span><span class="styles-hover" data-info-template="family-tooltip">4&nbsp;Styles</span>&nbsp;| $40&nbsp;USD</span>
 					<div class="button-group">
 						<button class="buy-button" data-name="Newsprint Gothic" data-price="40" data-style="">Buy Font Family</button>
 						<button class="download-button locked" data-download="download" aria-disabled="true">Download for Free</button>
@@ -60,33 +64,33 @@
 					<span id="series-ornament">&#x2767;</span>
 					<div class="line"></div>
 					<h2>Complete fonts in family:</h2>
-					<div class="style-sample" contenteditable="true" spellcheck="false" style="font-family: 'Newsprint Gothic ATR'; font-weight: 300"></div>
+					<div class="style-sample FF-newsprint-gothic-lightline" contenteditable="true"></div>
 					<div class="series-buttons" data-fonts="NewsprintGothicATR-Lightline" data-breakdown-name="Lightline">
-						<span class="style-info"><b><a href="lightline" onclick="goTo(this.href); return false" style="color: inherit; text-decoration: none">Newsprint Gothic Lightline</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;300</span>&nbsp;| $15.00&nbsp;USD</span>
+						<span class="style-info"><b><a href="lightline" class="series-link">Newsprint Gothic Lightline</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;300</span>&nbsp;| $15.00&nbsp;USD</span>
 						<div class="button-group">
 							<button class="buy-button" data-name="Newsprint Gothic Lightline" data-price="15" data-style="lightline">Buy Font</button>
 							<button class="download-button locked" data-download="download?style=lightline" aria-disabled="true">Download for Free</button>
 						</div>
 					</div>
-					<div class="style-sample" contenteditable="true" spellcheck="false" style="font-family: 'Newsprint Gothic ATR'; font-weight: 400"></div>
+					<div class="style-sample FF-newsprint-gothic-article" contenteditable="true"></div>
 					<div class="series-buttons" data-fonts="NewsprintGothicATR-Article" data-breakdown-name="Article">
-						<span class="style-info"><b><a href="article" onclick="goTo(this.href); return false" style="color: inherit; text-decoration: none">Newsprint Gothic Article</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;400</span>&nbsp;| $15.00&nbsp;USD</span>
+						<span class="style-info"><b><a href="article" class="series-link">Newsprint Gothic Article</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;400</span>&nbsp;| $15.00&nbsp;USD</span>
 						<div class="button-group">
 							<button class="buy-button" data-name="Newsprint Gothic Article" data-price="15" data-style="article">Buy Font</button>
 							<button class="download-button locked" data-download="download?style=article" aria-disabled="true">Download for Free</button>
 						</div>
 					</div>
-					<div class="style-sample" contenteditable="true" spellcheck="false" style="font-family: 'Newsprint Gothic ATR'; font-weight: 600"></div>
+					<div class="style-sample FF-newsprint-gothic-byline" contenteditable="true"></div>
 					<div class="series-buttons" data-fonts="NewsprintGothicATR-Byline" data-breakdown-name="Byline">
-						<span class="style-info"><b><a href="byline" onclick="goTo(this.href); return false" style="color: inherit; text-decoration: none">Newsprint Gothic Byline</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;600</span>&nbsp;| $15.00&nbsp;USD</span>
+						<span class="style-info"><b><a href="byline" class="series-link">Newsprint Gothic Byline</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;600</span>&nbsp;| $15.00&nbsp;USD</span>
 						<div class="button-group">
 							<button class="buy-button" data-name="Newsprint Gothic Byline" data-price="15" data-style="byline">Buy Font</button>
 							<button class="download-button locked" data-download="download?style=byline" aria-disabled="true">Download for Free</button>
 						</div>
 					</div>
-					<div class="style-sample" contenteditable="true" spellcheck="false" style="font-family: 'Newsprint Gothic ATR'; font-weight: 700"></div>
+					<div class="style-sample FF-newsprint-gothic-headline" contenteditable="true"></div>
 					<div class="series-buttons" data-fonts="NewsprintGothicATR-Headline" data-breakdown-name="Headline">
-						<span class="style-info"><b><a href="headline" onclick="goTo(this.href); return false" style="color: inherit; text-decoration: none">Newsprint Gothic Headline</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;700</span>&nbsp;| $15.00&nbsp;USD</span>
+						<span class="style-info"><b><a href="headline" class="series-link">Newsprint Gothic Headline</a></b><span class="info-extra">&nbsp;| Weight:&nbsp;700</span>&nbsp;| $15.00&nbsp;USD</span>
 						<div class="button-group">
 							<button class="buy-button" data-name="Newsprint Gothic Headline" data-price="15" data-style="headline">Buy Font</button>
 							<button class="download-button locked" data-download="download?style=headline" aria-disabled="true">Download for Free</button>
@@ -96,29 +100,29 @@
 				<div id="series-about">
 					<div class="line"></div>
 					<h2>About the font</h2>
-					<p>In the early 20<span class="super">th</span> century Morris Fuller Benton drew a series of <q>Gothic</q> typefaces for American Type Founders. For the past century, type designers had been experimenting with sans serif fonts, but the idea of a practical, legible sans serif font that could be used to set large paragraphs of text was still fairly novel at the time.</p>
-					<p>Consequently, many of the conventions we take for granted today had not yet been formalized. We think of fonts as existing in <q>families</q> where the bold or italic styles are part of a larger whole. Morris Fuller Benton helped to establish this convention, however, when he drew his series of Gothic typefaces, he treated each style as its own font, with a different name and a different approach to letter construction. Perhaps the two most famous fonts from this collection are <i>Franklin Gothic</i> and <i>News Gothic</i>.</p>
+					<p>In the early 20<span class="super">th</span> century Morris Fuller Benton drew a series of <q>Gothic</q> typefaces for American Type Founders. For the prior century, type designers had been experimenting with sans serif fonts, but the idea of a practical, legible sans serif typeface that could be used to set large paragraphs of text was still fairly new.</p>
+					<p>Consequently, many of the conventions we take for granted today had not yet been formalized. We think of fonts as existing in <q>families</q> where the bold or italic styles are part of a larger whole. Morris Fuller Benton helped establish some of these conventions, but when he drew his series of Gothic typefaces he treated each style as its own font with a different name and a different approach to letter construction. Perhaps the two most famous fonts from this collection are <i>Franklin Gothic</i> and <i>News Gothic</i>.</p>
 					<br><img src="../../resource/FranklinGothic-1923.webp" alt="Franklin Gothic specimen page from 1923" />
 					<p class="caption"><i>Franklin Gothic</i> page in 1923 <i>American Type Founders Specimen Book &amp; Catalogue</i></p>
 					<br><br><img src="../../resource/NewsGothic-1923.webp" alt="News Gothic specimen page from 1923" />
 					<p class="caption"><i>News Gothic</i> page in 1923 <i>American Type Founders Specimen Book &amp; Catalogue</i></p>
-					<p>Benton never designed a <q>bold</q> version of <i>News Gothic</i>, nor did he ever design a <q>regular</q> version of <i>Franklin Gothic</i>, but it&#8217;s clear they share a design language and are of a similar sort. Practically speaking it was understood that they were part of the same family.</p>
-					<p>To say these fonts have had an impact on American design culture would be an understatement. Not only have their legibility and practicality helped to establish the sans serif as more than just a gimmick (contributing to the explosion of sans serif in the 20<span class="super">th</span> century), but Benton&#8217;s designs in particular remain tremendously popular. <i>News Gothic</i> is seen in the <i>Star Wars</i> opening text crawl, and <i>Franklin Gothic</i> is used by the <i>New York Times</i> as its sans serif of choice. The U.S. government even <a href="https://eyeondesign.aiga.org/the-u-s-governments-public-sans-is-a-typeface-fit-for-civic-duty/" target="_blank" rel="noopener noreferrer">released a derivative of his work</a> for use on federal government websites.</p>
+					<p>Benton never designed a <q>bold</q> version of <i>News Gothic</i>, nor did he ever design a <q>regular</q> version of <i>Franklin Gothic</i>, but it’s clear they share a design language and are of a similar sort. Practically speaking it was understood that they could be used as part of the same family, even if they had different names.</p>
+					<p>To say these fonts have had an impact on American design culture would be an understatement. Not only have their legibility and practicality helped to establish the sans serif as more than just a gimmick (contributing to the explosion of sans serif in the 20<span class="super">th</span> century), but Benton’s designs in particular remain tremendously popular. <i>News Gothic</i> is seen in the <i>Star Wars</i> opening text crawl, and <i>Franklin Gothic</i> is used by the <i>New York Times</i> as its sans serif of choice. The U.S. government even <a href="https://eyeondesign.aiga.org/the-u-s-governments-public-sans-is-a-typeface-fit-for-civic-duty/" target="_blank" rel="noopener noreferrer">released a derivative of his work</a> for use on federal government websites.</p>
 					<br><img src="../../resource/nyt-franklin-gothic.webp" alt="The New York Times homepage using NYT Franklin" />
 					<p class="caption">These days the <i>New York Times</i> uses a custom font called <i>NYT Franklin</i>, designed by Matthew Carter and modeled after <i>Franklin Gothic</i>.</p>
 					<p>Part of the sustaining power of these fonts is their uniquely American flair. The Swiss have <i>Helvetica</i>, the Germans have <i>Futura</i>, and the Americans have <i>Franklin Gothic</i>, designed by an American and named after a founding father (who was known to be a bit of a type nerd himself).</p>
-					<p>However, when we look back on these fonts, we do so through a distorting lens. There are many high-quality, gorgeous digital font families available today including ITC&#8217;s <i><a href="https://www.myfonts.com/collections/franklin-gothic-font-itc" target="_blank" rel="noopener noreferrer">Franklin Gothic</a></i>, Font Bureau&#8217;s <i><a href="https://www.myfonts.com/collections/benton-sans-font-font-bureau/" target="_blank" rel="noopener noreferrer">Benton Sans</a></i>, and the free and open-source <i><a href="https://fonts.google.com/specimen/Libre+Franklin" target="_blank" rel="noopener noreferrer">Libre Franklin</a></i>. These typefaces are all based on Benton&#8217;s designs, and they are all professional-quality font families.</p>
+					<p>However, when we look back on these fonts, we do so through a distorting lens. There are many high-quality, gorgeous digital font families available today including ITC’s <i><a href="https://www.myfonts.com/collections/franklin-gothic-font-itc" target="_blank" rel="noopener noreferrer">Franklin Gothic</a></i>, Font Bureau’s <i><a href="https://www.myfonts.com/collections/benton-sans-font-font-bureau/" target="_blank" rel="noopener noreferrer">Benton Sans</a></i>, and the free and open-source <i><a href="https://fonts.google.com/specimen/Libre+Franklin" target="_blank" rel="noopener noreferrer">Libre Franklin</a></i>. These typefaces are all based on Benton’s designs, and they are all professional-quality font families.</p>
 					<p>But part of what it means to be a professional-quality font family today is to include a full range of weights and styles. If you buy <i><a href="https://www.myfonts.com/collections/franklin-gothic-lt-font-itc" target="_blank" rel="noopener noreferrer">Franklin Gothic</a></i> it comes with a regular and light version, despite the original only including a bold.</p>
-					<p>This is not without historical precedent, as Benton <i>did</i> design a light-weight and regular Gothic; he just released them under different names. But in an effort to make these families more cohesive and coherent, many of the unique design decisions and idiosyncrasies have been smoothed out and removed. The result is a font that is less interesting and less historically accurate, albeit perhaps more practical.</p>
+					<p>This is not without historical precedent, as Benton <i>did</i> design a light-weight and regular Gothic; he just released them under different names. That being said, in an effort to make these families more cohesive and coherent, many of the unique design decisions and idiosyncrasies have been smoothed out and removed. The result is a font that is less interesting and less historically accurate, albeit perhaps more cooperative.</p>
 					<br><img src="../../resource/atf-gothics-comparison.webp" alt="Four American Type Founders Gothics compared to Libre Franklin" />
 					<p class="caption">Four Gothics released by American Type Founders compared to <i>Libre Franklin</i>. Notice how the top of the <i>t</i> in the lightest weight is slanted in the reference but made flat in the revival to matches the others.</p>
-					<p>American Type Revival is interested in preserving the history of these fonts. This is not just a practical American sans serif typeface; this is a specific series of typefaces that were designed in a specific moment in history. The voice they speak with may have a strange and antiquated edge to it, but we can&#8217;t fully appreciate how forward-thinking or revolutionary they were if we remove the things that root them in their historical context, divorce them from their historical lineage.</p>
-					<p><i>Newsprint Gothic</i> is based on these iconic sans serifs designed by Morris Fuller Benton and released by American Type Founders over a hundred years ago. It's less a cohesive <q>font family</q> in the modern sense, and more a collection of eclectic and unique typefaces united by their history. They are a family in the sense that they are birthed from the same type designer, they come from the same era, and despite each having its own unique voice they share an undeniable resemblance. They are family the way human families are: a little bit messy or uncooperative at times, but related nonetheless.</p>
+					<p>American Type Revival is interested in preserving the history of these fonts. This is not just a practical American sans serif typeface; this is a specific series of typefaces that were designed in a specific moment in history. The voice they speak with may have a strange and antiquated edge to it, but we can’t fully appreciate how forward-thinking or revolutionary they were if we remove the things that root them in their historical context, divorce them from their historical lineage.</p>
+					<p><i>Newsprint Gothic</i> is a series of fonts based on these iconic sans serifs designed by Morris Fuller Benton and released by American Type Founders over a hundred years ago. It’s less a cohesive <q>font family</q> in the modern sense, and more a collection of eclectic and unique typefaces united by their history. They are a family in the sense that they are birthed from the same type designer, they come from the same era, and despite each having its own unique voice they share an undeniable resemblance. They are family the way human families are: a little bit messy or uncooperative at times, but related nonetheless.</p>
 					<br><img src="../../resource/newsprint-gothic-comparison.webp" alt="Newsprint Gothic compared to the original American Type Founders specimens" />
-					<p class="caption"><i>Newsprint Gothic</i> compared to the original American Type Founders specimens. It retains the slanted <i>t</i>.</p>
-					<p>Each font in the <i>>Newsprint Gothic</i> family is modeled after a specific typeface released by the American Type Founders. Each was designed to preserve its history and voice. The whole family includes a full set of special characters and symbols and support over 300 languages.</p>
+					<p class="caption"><i>Newsprint Gothic</i> compared to the original American Type Founders specimens. It retains the slanted <i>t</i> in the lightest weight.</p>
+					<p>If you are used to the more modern font families where letter design is uniform across weights you might be surprised by the way each weight of <i>Newsprint Gothic</i> has their own little idiosyncrasies. Each style is modeled after a different historical design, imbuing the family with a level of depth not found in most modern font families. The whole family includes a full set of special characters, and symbols and supports over 300 languages.</p>
 				</div>
-				<div id="series-cards">
+				<div id="series-waterfalls">
 					<div class="line"></div>
 					<h2>Type Specimen</h2>
 				</div>
@@ -132,95 +136,5 @@
 				</div>
 			</div>
 		</div>
-		<script src="../../resource/pangrams.js"></script>
-		<script>
-			const shuffled = pangrams.slice().sort(() => Math.random() - 0.5)
-			document.querySelectorAll(".style-sample").forEach((sample, i) => {
-				sample.textContent = shuffled[i % shuffled.length] + ". You can edit this text."
-				sample.addEventListener("keydown", e => {
-					if (e.key === "Enter") e.preventDefault()
-				})
-				sample.addEventListener("paste", e => {
-					e.preventDefault()
-					document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " "))
-				})
-			})
-		</script>
-		<script>
-			fetch("../../specimen-lines.json").then(r => r.json()).then(async lines => {
-				await Promise.all([document.fonts.load("300 96px \"Newsprint Gothic ATR\""), document.fonts.load("400 96px \"Newsprint Gothic ATR\""), document.fonts.load("600 96px \"Newsprint Gothic ATR\""), document.fonts.load("700 96px \"Newsprint Gothic ATR\"")])
-				const container = document.getElementById("series-cards")
-				const styles = [
-					{key: "NewsprintGothicATR-Lightline", weight: 300, name: "Newsprint Gothic Lightline"},
-					{key: "NewsprintGothicATR-Article", weight: 400, name: "Newsprint Gothic Article"},
-					{key: "NewsprintGothicATR-Byline", weight: 600, name: "Newsprint Gothic Byline"},
-					{key: "NewsprintGothicATR-Headline", weight: 700, name: "Newsprint Gothic Headline"}
-				]
-				styles.forEach((style, index) => {
-					const sizes = Object.keys(lines[style.key]).sort((a, b) => b - a)
-					sizes.forEach((size, i) => {
-						const label = document.createElement("div")
-						label.className = "size-label"
-						if (i === 0) {
-							if (index > 0) label.classList.add("style-start")
-							const name = document.createElement("span")
-							name.className = "size-name"
-							name.textContent = style.name
-							label.append(name)
-						}
-						const pt = document.createElement("span")
-						pt.className = "size-pt"
-						pt.textContent = Math.round(size * 0.75) + " pt"
-						label.append(pt)
-						const row = document.createElement("div")
-						row.labelEl = pt
-						row.className = "size-sample"
-						row.style.fontWeight = style.weight
-						row.style.fontFamily = "Newsprint Gothic ATR"
-						row.contentEditable = "true"
-						row.spellcheck = false
-						row.dataset.size = size
-						const options = lines[style.key][size]
-						row.textContent = options[Math.floor(Math.random() * options.length)]
-						row.addEventListener("keydown", e => {
-							if (e.key === "Enter") e.preventDefault()
-						})
-						row.addEventListener("paste", e => {
-							e.preventDefault()
-							document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " "))
-						})
-						container.append(label, row)
-					})
-				})
-				function fit() {
-					container.querySelectorAll(".size-sample").forEach(row => {
-						const size = Number(row.dataset.size)
-						const available = container.clientWidth
-						if (available <= 0) return
-						row.style.letterSpacing = "0px"
-						row.style.fontSize = (size * available / 296) + "px"
-						const range = document.createRange()
-						range.selectNodeContents(row)
-						let width = range.getBoundingClientRect().width
-						if (width > available) {
-							row.style.fontSize = (parseFloat(row.style.fontSize) * available / width) + "px"
-							width = range.getBoundingClientRect().width
-						}
-						const characters = Array.from(row.textContent).length
-						if (!characters || !width) return
-						row.labelEl.textContent = Math.round(parseFloat(row.style.fontSize) * 0.75) + " pt"
-						let spacing = Math.max(0, available - width) / characters
-						for (let pass = 0; pass < 4; pass++) {
-							row.style.letterSpacing = spacing + "px"
-							const remaining = available - range.getBoundingClientRect().width
-							if (Math.abs(remaining) < 0.05) break
-							spacing += remaining / characters
-						}
-					})
-				}
-				fit()
-				window.addEventListener("resize", fit)
-			}).catch(error => console.error("Specimen loading failed:", error))
-		</script>
 	</body>
 </html>

@@ -1,0 +1,208 @@
+.waterfall {
+	color: inherit;
+	text-decoration: none;
+	overflow: hidden;
+	box-sizing: border-box;
+	line-height: 1.1;
+	text-align: left;
+	background-image: none !important;
+}
+
+.waterfall .card-name {
+	display: none;
+}
+
+.waterfall span {
+	display: block;
+	cursor: pointer;
+	/* Keep the inner layout steady while the card animates to/from zero. */
+	width: 326px;
+	white-space: nowrap;
+	padding: 0 15px;
+	box-sizing: border-box;
+	margin-bottom: 15px;
+}
+
+#waterfalls {
+	width: 990px;
+	margin: auto;
+}
+
+#waterfalls > .waterfall {
+	height: 1210px;
+	width: 328px;
+	background-color: white;
+	background-repeat: no-repeat;
+	background-position: center;
+	float: left;
+	border: white solid 1px;
+	background-image: url("../load.gif");
+	margin-bottom: 100px;
+	transition: border 0.2s, width 0.5s, visibility 0.5s;
+}
+
+#series-waterfalls {
+	margin-top: 150px;
+	margin-bottom: 100px;
+}
+
+#series-waterfalls h2 {
+	margin-bottom: 40px;
+}
+
+.waterfall-label {
+	font-family: "SilkRemingtonTypewriter";
+	font-size: 16px;
+	line-height: 1;
+	margin: 30px 0 0;
+	text-align: right;
+	position: relative;
+}
+
+.waterfall-points {
+	position: relative;
+	top: -5px;
+}
+
+.waterfall-label.style-start {
+	margin-top: 100px;
+}
+
+.waterfall-name {
+	display: block;
+	position: relative;
+	top: -3px;
+	text-align: center;
+	font-family: "EBGaramond";
+	font-feature-settings: "smcp" 1;
+	letter-spacing: 1px;
+	font-size: 25px;
+	line-height: 1;
+}
+
+.waterfall-line {
+	box-sizing: border-box;
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+	text-align: center;
+	margin-top: -0.3em;
+	line-height: 1.2;
+	white-space: nowrap;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+	outline: none;
+	cursor: text;
+}
+
+.waterfall-line::-webkit-scrollbar {
+	display: none;
+}
+
+#waterfalls > .waterfall:hover {
+	border: black solid 1px;
+}
+
+#waterfalls > .waterfall {
+	cursor: pointer;
+}
+
+#waterfalls > .waterfall.familyHide,
+#waterfalls > .waterfall.statusHide,
+#waterfalls > .waterfall.orderHide {
+	width: 0;
+	visibility: hidden;
+	outline: none;
+	border: none;
+	transition: border 0.2s, width 0.5s, visibility 0.5s;
+}
+
+@media only screen and (max-width: 1050px) {
+    #waterfalls {
+        width: 660px;
+    }
+}
+
+@media only screen and (max-width: 700px) {
+    #waterfalls {
+        width: calc(100% - 60px);
+    }
+
+    /* One waterfall per row: show the family or style name. */
+    .waterfall .card-name {
+        display: block;
+        margin: 40px 0 -6px;
+        text-align: center;
+        white-space: nowrap;
+        font-family: "EBGaramond";
+        font-feature-settings: "smcp" 1;
+        font-weight: 400;
+        letter-spacing: 1px;
+        font-size: 25px;
+        line-height: 1;
+    }
+
+    #waterfalls > .waterfall {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .waterfall span {
+        width: 100%;
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    #waterfalls > .waterfall {
+        float: none;
+        margin: 0 auto 60px auto;
+        height: 392vw;
+        background-size: 90vw auto;
+    }
+
+    #waterfalls > .waterfall.familyHide,
+    #waterfalls > .waterfall.statusHide,
+    #waterfalls > .waterfall.orderHide {
+        height: 0;
+        margin: 0;
+        border: none;
+        overflow: hidden;
+    }
+}
+
+#waterfalls > .waterfall {
+    height: auto;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+}
+
+@media only screen and (min-width: 701px) {
+    #waterfalls > .waterfall {
+        min-height: 604px;
+    }
+}
+
+.waterfall span:last-child {
+    margin-bottom: 0;
+}
+
+@media only screen and (max-width: 400px) {
+    #waterfalls > .waterfall.familyHide,
+    #waterfalls > .waterfall.statusHide,
+    #waterfalls > .waterfall.orderHide {
+        height: 0;
+        padding-bottom: 0;
+    }
+}
+
+/* Starting sizes before the homepage lines are fitted to the card. */
+.waterfall [data-size="96"] { font-size: 96px; }
+.waterfall [data-size="72"] { font-size: 72px; }
+.waterfall [data-size="60"] { font-size: 60px; }
+.waterfall [data-size="48"] { font-size: 48px; }
+.waterfall [data-size="36"] { font-size: 36px; }
+.waterfall [data-size="30"] { font-size: 30px; }
+.waterfall [data-size="24"] { font-size: 24px; }
+.waterfall [data-size="18"] { font-size: 18px; }
+.waterfall [data-size="14"] { font-size: 14px; }
+.waterfall [data-size="12"] { font-size: 12px; }

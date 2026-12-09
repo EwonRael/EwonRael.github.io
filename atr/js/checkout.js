@@ -26,9 +26,162 @@ function shakeElement(el) {
 	el.classList.add("shake")
 }
 
+function openLicenseWindow(event) {
+	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+	const { availWidth, availHeight, availLeft = 0, availTop = 0 } = window.screen
+	const width = Math.min(760, availWidth)
+	const height = Math.min(840, availHeight)
+	const left = Math.round(availLeft + (availWidth - width) / 2)
+	const top = Math.round(availTop + (availHeight - height) / 2)
+	const popup = window.open("", "_blank", `popup,width=${width},height=${height},left=${left},top=${top}`)
+	if (!popup) return
+	event.preventDefault()
+	popup.opener = null
+	popup.location.replace(event.currentTarget.href)
+}
+
+function openLicenseDialog(button, name, onAgree) {
+	const fonts = fontIds(button).map(id => window.ATR_FONTS[id])
+	const openFont = fonts.every(font => font.status === "free")
+	const overlay = document.createElement("dialog")
+	overlay.className = "checkout-overlay"
+	overlay.setAttribute("aria-labelledby", "checkout-title")
+	const box = document.createElement("div")
+	box.className = "checkout-box"
+	const content = document.createElement("div")
+	content.className = "checkout-content"
+	const title = document.createElement("h2")
+	title.id = "checkout-title"
+	title.tabIndex = -1
+	title.textContent = name
+
+	const close = document.createElement("button")
+	close.type = "button"
+	close.className = "checkout-close"
+	close.setAttribute("aria-label", "Close")
+	close.addEventListener("click", () => overlay.close())
+	overlay.addEventListener("click", event => {
+		if (event.target === overlay) overlay.close()
+	})
+	overlay.addEventListener("close", () => {
+		overlay.remove()
+		button.focus()
+	})
+
+	const license = document.createElement("div")
+	license.className = "checkout-license"
+	const link = document.createElement("a")
+	link.href = openFont
+		? "../../license/sil-open-font-license.html?family=" + encodeURIComponent(fonts[0].family)
+		: "../../license/atr-font-license.html"
+	link.target = "_blank"
+	link.rel = "noopener"
+	link.textContent = openFont ? "SIL Open Font License" : "American Type Revival Paid Font License"
+
+	const intro = document.createElement("p")
+	intro.append("By downloading the font, you agree to the terms of the ", link, ".")
+	const read = document.createElement("p")
+	read.className = "checkout-license-read"
+	const fullLicense = link.cloneNode()
+	fullLicense.textContent = "full license"
+	link.addEventListener("click", openLicenseWindow)
+	fullLicense.addEventListener("click", openLicenseWindow)
+	read.append("Please read the ", fullLicense, " before continuing.")
+
+	const uses = document.createElement("dl")
+	uses.className = "checkout-license-uses"
+	const sections = openFont ? [
+		["What you can do", "Use the font for as many projects as you want. You can also redistribute or modify it."],
+		["What you can’t do", "Sell the font on its own or use the same font name for a modified version without permission."]
+	] : [
+		["Individual use", "Only ", "one person", " can use the font, for as many projects as they want."],
+		["Group use", "Any number of people can use the font for ", "one shared project", "."]
+	]
+	for (const [label, description, emphasis, remainder] of sections) {
+		const term = document.createElement("dt")
+		const hand = document.createElement("span")
+		hand.className = "checkout-license-manicule"
+		hand.setAttribute("aria-hidden", "true")
+		hand.textContent = "☞"
+		term.append(hand, label)
+		const definition = document.createElement("dd")
+		definition.append(description)
+		if (emphasis) {
+			const bold = document.createElement("b")
+			bold.textContent = emphasis
+			definition.append(bold, remainder)
+		}
+		uses.append(term, definition)
+	}
+
+	const agree = document.createElement("button")
+	agree.type = "button"
+	agree.className = "checkout-agree"
+	agree.textContent = "I agree to the terms of the license!"
+	agree.addEventListener("click", () => {
+		license.remove()
+		onAgree(content, overlay)
+	}, { once: true })
+	const note = document.createElement("p")
+	note.className = "checkout-license-note"
+	note.textContent = "You are agreeing to the full license, not the summary overview."
+	license.append(intro, uses, read, agree, note)
+	content.append(title)
+	if (isPhone()) {
+		const warning = document.createElement("div")
+		warning.className = "checkout-license"
+		const opening = document.createElement("p")
+		const emphasis = document.createElement("b")
+		emphasis.textContent = "It looks like you’re using a phone right now."
+		opening.append(emphasis)
+		const message = document.createElement("p")
+		message.textContent = "I just want to give you a heads-up that the download goes directly to your device, not like an email or something, so if you download it here on your phone it might be a bit hard to get onto a computer."
+		const invitation = document.createElement("p")
+		invitation.className = "checkout-license-read"
+		invitation.textContent = "If that’s okay with you, feel free to continue."
+		const continueButton = document.createElement("button")
+		continueButton.type = "button"
+		continueButton.className = "checkout-agree"
+		continueButton.textContent = "I understand, let me continue!"
+		continueButton.addEventListener("click", () => {
+			warning.remove()
+			content.append(license)
+			title.focus()
+		}, { once: true })
+		warning.append(opening, message, invitation, continueButton)
+		content.append(warning)
+	} else {
+		content.append(license)
+	}
+	box.append(close, content)
+	overlay.append(box)
+	document.body.append(overlay)
+	overlay.showModal()
+	const syncHeight = () => {
+		const height = content.getBoundingClientRect().height + box.offsetHeight - box.clientHeight
+		box.style.setProperty("--checkout-height", "min(" + height + "px, calc(100vh - 32px))")
+	}
+	syncHeight()
+	const resizeObserver = new ResizeObserver(syncHeight)
+	resizeObserver.observe(content)
+	overlay.addEventListener("close", () => resizeObserver.disconnect())
+	title.focus()
+}
+
+function openDownloadLicense(button) {
+	const name = button.parentElement.querySelector(".buy-button").dataset.name
+	openLicenseDialog(button, name, (_content, overlay) => {
+		overlay.close()
+		location.assign(button.dataset.download)
+	})
+}
+
 function openCheckout(button) {
 	if (window.region.cuba) return
-	const name = button.dataset.name
+	openLicenseDialog(button, button.dataset.name, (content, overlay) => showCheckout(button, content, overlay))
+}
+
+function showCheckout(button, content, overlay) {
 	const price = Number(button.dataset.price)
 	const minimum = Number(button.dataset.min || button.dataset.price)
 	const moreAt = Number(button.dataset.moreAt ?? minimum)
@@ -36,23 +189,12 @@ function openCheckout(button) {
 	const style = button.dataset.style
 	const downloadUrl = new URL("download" + (style ? "?style=" + encodeURIComponent(style) : ""), location.href).href
 
-	const overlay = document.createElement("div")
-	overlay.className = "checkout-overlay"
-	const box = document.createElement("div")
-	box.className = "checkout-box"
-	const title = document.createElement("h2")
-	title.textContent = name
-	const close = document.createElement("button")
-	close.className = "checkout-close"
-	close.setAttribute("aria-label", "Close")
-
 	const priceLine = document.createElement("p")
 	priceLine.className = "checkout-price"
 	const amountInput = document.createElement("input")
 	amountInput.type = "text"
 	amountInput.inputMode = "decimal"
 	amountInput.autocomplete = "off"
-	amountInput.spellcheck = false
 	amountInput.className = "checkout-amount-input"
 	amountInput.setAttribute("aria-label", "Amount in " + window.region.name)
 	const more = document.createElement("span")
@@ -77,35 +219,23 @@ function openCheckout(button) {
 	container.className = "checkout-buttons"
 	const block = document.createElement("div")
 	block.className = "checkout-block"
-	const freeDownload = document.createElement("button")
+	const freeDownload = document.createElement("a")
+	freeDownload.href = downloadUrl
 	freeDownload.className = "download-button checkout-free-download"
 	freeDownload.textContent = "Download for Free"
 	wrap.append(container, freeDownload, block)
 	const status = document.createElement("p")
 	status.className = "checkout-status"
-	box.append(close, title, priceLine, hint, wrap, status)
-	overlay.append(box)
-	document.body.append(overlay)
-	void overlay.offsetWidth
-	overlay.classList.add("show")
+	content.append(priceLine, hint, wrap, status)
+	content.querySelector("h2").focus()
 
 	const sizeObserver = new ResizeObserver(() => {
 		const frame = container.querySelector("iframe")
 		const height = (frame || container).getBoundingClientRect().height
-		box.classList.toggle("compact", height > COMPACT_HEIGHT)
+		content.classList.toggle("compact", height > COMPACT_HEIGHT)
 	})
 	sizeObserver.observe(container)
-
-	const dismiss = () => {
-		sizeObserver.disconnect()
-		overlay.classList.remove("show")
-		setTimeout(() => overlay.remove(), 300)
-		document.removeEventListener("keydown", onKey)
-	}
-	const onKey = e => { if (e.key === "Escape") dismiss() }
-	document.addEventListener("keydown", onKey)
-	close.addEventListener("click", dismiss)
-	overlay.addEventListener("mousedown", e => { if (e.target === overlay) dismiss() })
+	overlay.addEventListener("close", () => sizeObserver.disconnect())
 
 	let payActions = null
 	let userOpenedHint = false
@@ -178,7 +308,6 @@ function openCheckout(button) {
 		if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleMore() }
 	})
 	block.addEventListener("click", () => shakeElement(hintText))
-	freeDownload.addEventListener("click", () => goTo(downloadUrl))
 
 	if (PAYPAL_CLIENT_ID === "YOUR_PAYPAL_CLIENT_ID") {
 		status.textContent = "Checkout isn’t set up yet."
@@ -186,6 +315,7 @@ function openCheckout(button) {
 	}
 	status.textContent = "Loading PayPal…"
 	loadPayPal().then(paypal => {
+		if (!overlay.open) return
 		status.textContent = ""
 		return paypal.Buttons({
 			style: { layout: "vertical", shape: "sharp", color: "white", label: "pay", tagline: false, height: 45 },
@@ -225,11 +355,11 @@ function openCheckout(button) {
 						amount: paid > 0 ? paid : currentAmount()
 					})
 				}
-				goTo(downloadUrl)
+				location.assign(downloadUrl)
 			})
 		}).render(container).then(() => {
 			const frame = container.querySelector("iframe")
-			if (frame) sizeObserver.observe(frame)
+			if (overlay.open && frame) sizeObserver.observe(frame)
 		})
 	}).catch(() => {
 		status.textContent = "Couldn’t load PayPal. Check your connection and try again."

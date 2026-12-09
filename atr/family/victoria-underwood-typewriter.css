@@ -1,0 +1,12 @@
+@font-face {
+	font-family: "VictoriaUnderwoodTypewriter";
+	src: url("victoria-underwood-typewriter/VictoriaUnderwoodTypewriter.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+}
+
+.FF-victoria-underwood-typewriter-regular {
+	font-family: "VictoriaUnderwoodTypewriter";
+	font-style: normal;
+	font-weight: 400;
+}

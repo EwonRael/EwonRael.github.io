@@ -3,37 +3,38 @@
 	<head>
 		<meta charset="utf-8">
 		<title>Download – American Type Revival</title>
-		<link rel="stylesheet" href="../../style.css"/>
+		<link rel="stylesheet" href="../../family/eb-garamond.css">
+		<link rel="stylesheet" href="../../family/silk-remington-typewriter.css">
+		<link rel="stylesheet" href="../../resource/style.css">
 		<link rel="shortcut icon" href="../../Favicon.png">
 		<link rel="icon" type="image/png" href="../../Favicon.png">
-		<script src="../../fade.js"></script>
-		<script src="../../resource/font-registry.js"></script>
-		<script>
-			onmousemove = function(e) {
-				const infoBox = document.getElementById("infoBox")
-				infoBox.style.top = (e.clientY + 20) + "px"
-				infoBox.style.left = (e.clientX + 10) + "px"
-			}
-		</script>
-		<meta name="viewport" content="width=device-width, initial-scale=0.75">
+
+		<script src="../../js/font-registry.js"></script>
+		<script src="../../js/download-count.js" defer></script>
+		<script src="../../js/phone-detection.js" defer></script>
+		<script src="../../js/family-download.js" defer></script>
+		<script src="../../js/info-tooltip.js" defer></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta property="og:title" content="Download – American Type Revival" />
 		<meta property="og:description" content="A font foundry specializing in high quality digitizations of historical American typefaces" />
 	</head>
-	<body>
-		<div id="logo" class="home-link" onmouseover="document.getElementById('infoBox').style.display = 'block'" onmouseleave="document.getElementById('infoBox').style.display = 'none'" onclick="goTo('../../')"></div>
+	<body class="series-page download-page">
+		<a id="logo" class="home-link" data-info href="../../" aria-label="Home"></a>
 		<div id="infoBox">
 			<div id="about-info">
 				<p>Return to main page.</p>
 			</div>
 		</div>
 		<div id="header">
-			<h1><a href="../../" onclick="goTo(this.href); return false">American Type Revival</a></h1>
+			<h1><a href="../../">American Type Revival</a></h1>
 			<div id="filters">
-				<p><a href="../../" onclick="goTo(this.href); return false">Home</a>&nbsp;&rarr;&nbsp;<a href="../../#free" onclick="goTo(this.href); return false">Free Fonts</a>&nbsp;&rarr;&nbsp;<a href="./" onclick="goTo(this.href); return false">Hobo Family</a><span id="style-crumb" hidden>&nbsp;&rarr;&nbsp;<a onclick="goTo(this.href); return false"></a></span>&nbsp;&rarr;&nbsp;Download</p>
+				<p><a href="../../">Home</a>&nbsp;&rarr;&nbsp;<a href="../../#free">Free Fonts</a>&nbsp;&rarr;&nbsp;<a href="./">Hobo Family</a><span id="style-crumb" hidden>&nbsp;&rarr;&nbsp;<a></a></span>&nbsp;&rarr;&nbsp;Download</p>
+			</div>
+			<div id="series-info">
+				<h2 class="download-title">Thank You!</h2>
 			</div>
 		</div>
 		<div id="body" class="has-breadcrumb">
-			<h2>Thank You!</h2>
 			<p>Your download of <i id="download-name">Hobo Family</i> should start automatically. If it doesn&#8217;t, <a id="download-link" href="../../downloads/HoboATR.zip" download>click here</a>.</p>
 			<table>
 				<tr>
@@ -41,18 +42,21 @@
 					<th>In font menus</th>
 					<th>Weight</th>
 				</tr>
-				<tr data-style="light">
-					<td style="font-family: 'SilkRemingtonTypewriter'; font-size: 0.8em">Light Hobo ATR</td>
-					<td style="font-family: 'SilkRemingtonTypewriter'; font-size: 0.8em">Hobo ATR &gt; Light</td>
-					<td style="font-family: 'SilkRemingtonTypewriter'; font-size: 0.8em">300</td>
+				<tr data-style="light" data-font-id="HoboATR-Light"
+					data-download-file="HoboATR-350-Light.zip" data-download-name="Light Hobo ATR">
+					<td class="FF-silk-remington-typewriter-regular download-metadata">Light Hobo ATR</td>
+					<td class="FF-silk-remington-typewriter-regular download-metadata">Hobo ATR &gt; Light</td>
+					<td class="FF-silk-remington-typewriter-regular download-metadata">300</td>
 				</tr>
-				<tr data-style="regular">
-					<td style="font-family: 'SilkRemingtonTypewriter'; font-size: 0.8em">Hobo ATR</td>
-					<td style="font-family: 'SilkRemingtonTypewriter'; font-size: 0.8em">Hobo ATR &gt; Regular</td>
-					<td style="font-family: 'SilkRemingtonTypewriter'; font-size: 0.8em">400</td>
+				<tr data-style="regular" data-font-id="HoboATR-Regular"
+					data-download-file="HoboATR-450-Regular.zip" data-download-name="Hobo ATR">
+					<td class="FF-silk-remington-typewriter-regular download-metadata">Hobo ATR</td>
+					<td class="FF-silk-remington-typewriter-regular download-metadata">Hobo ATR &gt; Regular</td>
+					<td class="FF-silk-remington-typewriter-regular download-metadata">400</td>
 				</tr>
 			</table>
-			<form id="newsletter" onsubmit="return false">
+			<form id="newsletter">
+				<div class="line"></div>
 				<h2>Sign up to the <span class="small-caps">ATR</span> newsletter</h2>
 				<p>Get an email when a new font is released or an existing font becomes free</p>
 				<div id="newsletter-fields">
@@ -62,28 +66,5 @@
 			</form>
 			<img class="divide" src="../../ordament.svg"/>
 		</div>
-		<script src="../../resource/download-count.js"></script>
-		<script>
-			const singles = {
-				light: { name: "Light Hobo ATR", catalogueName: "Light Hobo", zip: "HoboATR-350-Light.zip", id: "HoboATR-Light" },
-				regular: { name: "Hobo ATR", catalogueName: "Hobo", zip: "HoboATR-450-Regular.zip", id: "HoboATR-Regular" }
-			}
-			const style = new URLSearchParams(location.search).get("style")
-			const single = singles[style]
-			const link = document.getElementById("download-link")
-			if (single) {
-				document.getElementById("download-name").textContent = single.name
-				link.href = "../../downloads/" + single.zip
-				const crumb = document.getElementById("style-crumb")
-				crumb.querySelector("a").href = style
-				crumb.querySelector("a").textContent = single.catalogueName
-				crumb.hidden = false
-				document.querySelectorAll("tr[data-style]").forEach(row => {
-					if (singles[row.dataset.style] !== single) row.remove()
-				})
-			}
-			link.click()
-			countDownload(single ? [single.id] : Object.values(singles).map(s => s.id))
-		</script>
 	</body>
 </html>
