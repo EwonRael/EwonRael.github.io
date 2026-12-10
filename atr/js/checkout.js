@@ -80,12 +80,19 @@ function openLicenseDialog(button, name, onAgree) {
 
 	const intro = document.createElement("p")
 	intro.append("By downloading the font, you agree to the terms of the ", link, ".")
+	license.append(intro)
 	const read = document.createElement("p")
 	read.className = "checkout-license-read"
 	const fullLicense = link.cloneNode()
 	fullLicense.textContent = "full license"
 	link.addEventListener("click", openLicenseWindow)
 	fullLicense.addEventListener("click", openLicenseWindow)
+	if (!openFont) {
+		const usage = document.createElement("p")
+		usage.textContent = "You can use the purchased font for either individual or group use, but not both:"
+		license.append(usage)
+		read.append("A second use case requires a second purchase. ")
+	}
 	read.append("Please read the ", fullLicense, " before continuing.")
 
 	const uses = document.createElement("dl")
@@ -125,7 +132,7 @@ function openLicenseDialog(button, name, onAgree) {
 	const note = document.createElement("p")
 	note.className = "checkout-license-note"
 	note.textContent = "You are agreeing to the full license, not the summary overview."
-	license.append(intro, uses, read, agree, note)
+	license.append(uses, read, agree, note)
 	content.append(title)
 	if (isPhone()) {
 		const warning = document.createElement("div")

@@ -1131,6 +1131,13 @@ ul {
 	padding: 0 30px 30px;
 }
 
+@media only screen and (max-width: 700px) {
+	.checkout-box {
+		width: min(420px, 80vw);
+		max-height: 80dvh;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.checkout-box {
 		transition: none;

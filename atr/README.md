@@ -1,4 +1,6 @@
-<img src="./logo-hover.svg" alt="American Type Revival" width="300">
+<p align="center">
+  <img src="./logo-hover.svg" alt="American Type Revival" width="300">
+</p>
 
 
 American Type Revival Official Site
