@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Subscribing to the ATR newsletter</title>
+	<style>
+		@font-face {
+			font-family: "ATR EB Garamond";
+			src: url("family/eb-garamond/EBGaramond-Regular.woff2") format("woff2");
+			font-display: swap;
+		}
+
+		@font-face {
+			font-family: "ATR EB Garamond";
+			src: url("family/eb-garamond/EBGaramond-Italic.woff2") format("woff2");
+			font-style: italic;
+			font-display: swap;
+		}
+
+		@font-face {
+			font-family: "Silk Remington Typewriter";
+			src: url("family/silk-remington-typewriter/SilkRemingtonTypewriter.woff2") format("woff2");
+			font-display: swap;
+		}
+
+		body {
+			display: grid;
+			place-items: center;
+			min-height: 100vh;
+			margin: 0;
+			background: white;
+			color: #202020;
+			text-align: center;
+		}
+
+		main {
+			position: relative;
+			isolation: isolate;
+			box-sizing: border-box;
+			width: 100%;
+			padding: 40px 16px;
+		}
+
+		#waiting,
+		#confirmation {
+			position: relative;
+			top: -10vh;
+		}
+
+		main::before {
+			content: "";
+			position: fixed;
+			z-index: -1;
+			top: 50%;
+			left: max(-200px, calc(50% - 700px));
+			width: 300px;
+			height: 300px;
+			transform: translateY(-50%);
+			background: url("logo-hover.svg") top center / 100% auto no-repeat;
+			border-radius: 190px;
+			opacity: 0.2;
+			pointer-events: none;
+		}
+
+		h1 {
+			margin: 0;
+			font: 400 clamp(34px, 10vw, 52px)/1.1 "ATR EB Garamond", Georgia, serif;
+		}
+
+		#waiting p {
+			margin: 0.75em 0 0;
+			color: #865d57;
+			font: 16px/1.6 "Silk Remington Typewriter", monospace;
+		}
+
+		.confirmation-message {
+			margin: 0.75em 0 0;
+			font-family: "ATR EB Garamond", Georgia, serif;
+			font-size: 25px;
+			font-style: italic;
+			line-height: 1.2;
+		}
+
+		.confirmation-actions {
+			position: fixed;
+			right: 30px;
+			bottom: 30px;
+		}
+
+		#confirmation #close-countdown {
+			margin-top: 0.85rem;
+			color: #865d57;
+			font: 16px/1.6 "Silk Remington Typewriter", monospace;
+		}
+
+		#close-window {
+			position: relative;
+			top: 0;
+			padding: 0 14px;
+			border: 1px solid black;
+			background: white;
+			color: inherit;
+			font: 400 20px/1.35 "ATR EB Garamond", Georgia, serif;
+			cursor: pointer;
+			transition: top 0.3s, opacity 0.3s;
+		}
+
+		#close-window:is(:hover, :focus-visible) {
+			top: -3px;
+			color: #1f3f66;
+			border-color: #1f3f66;
+			opacity: 0.8;
+		}
+
+		.dots {
+			display: inline-block;
+			width: 3ch;
+			text-align: left;
+			animation: dots 3s steps(1, end) infinite;
+		}
+
+		@keyframes dots {
+			0% { clip-path: inset(0 2ch 0 0); }
+			33.333% { clip-path: inset(0 1ch 0 0); }
+			66.667% { clip-path: inset(0); }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.dots { animation: none; }
+			#close-window { transition: none; }
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<section id="waiting">
+			<h1>Subscribing...</h1>
+			<p>adding email to list<span class="dots" aria-hidden="true">...</span></p>
+		</section>
+		<section id="confirmation" hidden>
+			<h1>You’re subscribed!</h1>
+			<p class="confirmation-message">Thanks for signing up for the ATR newsletter.</p>
+			<p id="close-countdown">Window will automatically close in 3&nbsp;seconds.</p>
+			<div class="confirmation-actions">
+				<button type="button" id="close-window">Close window</button>
+			</div>
+		</section>
+		<div id="signup-status" role="status" hidden></div>
+	</main>
+	<iframe name="newsletter-response" title="Newsletter signup response" hidden></iframe>
+	<script>
+		const signupPage = window.opener
+		const responseFrame = document.querySelector('iframe[name="newsletter-response"]')
+		const waiting = document.getElementById("waiting")
+		const confirmation = document.getElementById("confirmation")
+		const countdown = document.getElementById("close-countdown")
+		const signupStatus = document.getElementById("signup-status")
+		let responseTimeout
+
+		document.getElementById("close-window").addEventListener("click", () => window.close())
+
+		window.addEventListener("message", event => {
+			if (event.data?.type !== "atr-newsletter-subscribed" || !responseTimeout) return
+			if (!/^https:\/\/(?:script\.google\.com|[a-z0-9-]+\.googleusercontent\.com)$/.test(event.origin)) return
+
+			// Apps Script wraps its response in an iframe of its own.
+			let sender = event.source
+			if (!sender || sender.top !== window) return
+			while (sender !== window && sender.parent !== window) sender = sender.parent
+			if (sender !== responseFrame.contentWindow) return
+
+			clearTimeout(responseTimeout)
+			responseTimeout = null
+			waiting.hidden = true
+			signupStatus.hidden = true
+			confirmation.hidden = false
+			document.title = "ATR newsletter confirmation"
+			signupPage?.postMessage({ type: "atr-newsletter-subscribed" }, location.origin)
+
+			let seconds = 3
+			const timer = setInterval(() => {
+				seconds -= 1
+				if (seconds === 0) {
+					clearInterval(timer)
+					countdown.hidden = true
+					window.close()
+					return
+				}
+				countdown.textContent = "Window will automatically close in " + seconds + "\u00A0seconds."
+			}, 1000)
+		})
+
+		window.addEventListener("message", function submitSignup(event) {
+			if (event.origin !== location.origin || event.source !== signupPage) return
+			if (event.data?.type !== "atr-newsletter-submit") return
+			window.removeEventListener("message", submitSignup)
+
+			const form = document.createElement("form")
+			form.method = "post"
+			form.action = event.data.action
+			form.target = responseFrame.name
+			for (const [name, value] of Object.entries(event.data.fields)) {
+				const input = document.createElement("input")
+				input.type = "hidden"
+				input.name = name
+				input.value = value
+				form.append(input)
+			}
+			document.body.append(form)
+			responseTimeout = setTimeout(() => {
+				waiting.hidden = true
+				signupStatus.hidden = false
+				signupStatus.textContent = "We couldn’t confirm your signup yet. Close this window to try again."
+			}, 25000)
+			form.submit()
+		})
+
+		requestAnimationFrame(() => requestAnimationFrame(() => {
+			signupPage?.postMessage({ type: "atr-newsletter-ready" }, location.origin)
+		}))
+	</script>
+</body>
+</html>

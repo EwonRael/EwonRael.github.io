@@ -2,7 +2,7 @@
 <html>
 	<head>
 		<meta charset="utf-8">
-		<title>Download – American Type Revival</title>
+		<title>&#x2619;&#x2009;Download Tiffany Gothic&#x2009;&#x2767;</title>
 		<link rel="stylesheet" href="../../family/eb-garamond.css">
 		<link rel="stylesheet" href="../../family/silk-remington-typewriter.css">
 		<link rel="stylesheet" href="../../resource/style.css">
@@ -15,14 +15,20 @@
 		<script src="../../js/family-download.js" defer></script>
 		<script src="../../js/info-tooltip.js" defer></script>
 		<meta name="viewport" content="width=device-width, initial-scale=0.8">
-		<meta property="og:title" content="Download – American Type Revival" />
+		<meta property="og:title" content="&#x2619;&#x2009;Download Tiffany Gothic&#x2009;&#x2767;" />
+		<meta property="og:site_name" content="&#x2619;&#x2009;American Type Revival&#x2009;&#x2767;" />
+		<meta property="og:image" content="../../resource/share/logo-hover.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="American Type Revival’s ornamented blue medallion and wordmark." />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta property="og:description" content="A font foundry specializing in high quality digitizations of historical American typefaces" />
 	</head>
 	<body class="series-page download-page">
 		<a id="logo" class="home-link" data-info href="../../" aria-label="Home"></a>
 		<div id="infoBox">
 			<div id="about-info">
-				<p>Return to main page.</p>
+				<p>Return to home page.</p>
 			</div>
 		</div>
 		<div id="header">
@@ -45,18 +51,24 @@
 				<tr data-style="regular" data-font-id="TiffanyGothicATR-Regular"
 					data-download-file="TiffanyGothicATR-Regular.zip" data-download-name="Tiffany Gothic ATR">
 					<td class="FF-silk-remington-typewriter-regular download-metadata">Tiffany Gothic ATR</td>
-					<td class="FF-silk-remington-typewriter-regular download-metadata">Tiffany Gothic ATR &gt; Regular</td>
+					<td class="FF-silk-remington-typewriter-regular download-metadata">Tiffany Gothic ATR &rarr; Regular</td>
 					<td class="FF-silk-remington-typewriter-regular download-metadata">400</td>
 				</tr>
 			</table>
-			<form id="newsletter">
+			<form id="newsletter" method="post" action="https://script.google.com/macros/s/AKfycbzVidT_dmfk9Rk_JqgfAvx4beWXEtWqpVVyC_4kkuuJ_b4CdnQjwbebQL017n2UAg8q/exec">
 				<div class="line"></div>
 				<h2>Sign up to the <span class="small-caps">ATR</span> newsletter</h2>
-				<p>Get an email when a new font is released or an existing font becomes free</p>
+				<p>Get an email when a new font is released or an existing font becomes free. You can unsubscribe at any time.</p>
 				<div id="newsletter-fields">
-					<input type="email" placeholder="email address" aria-label="Email address">
+					<div class="newsletter-inputs">
+						<input type="email" name="email" autocomplete="email" required placeholder="email address" aria-label="Email address">
+						<div class="newsletter-first-name" inert>
+							<input type="text" name="first_name" autocomplete="given-name" maxlength="100" placeholder="first name (optional)" aria-label="first name (optional)">
+						</div>
+					</div>
 					<button type="submit">Subscribe</button>
 				</div>
+				<p id="newsletter-status" class="locked-message static" role="status" hidden></p>
 			</form>
 			<img class="divide" src="../../ordament.svg"/>
 		</div>

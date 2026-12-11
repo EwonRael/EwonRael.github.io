@@ -1,14 +1,30 @@
-@font-face {
+.FF-eb-garamond-bold {
 	font-family: "EBGaramond";
-	src: url("eb-garamond/EBGaramond-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 700;
+}
+
+.FF-eb-garamond-bold-italic {
+	font-family: "EBGaramond";
+	font-style: italic;
+	font-weight: 700;
+}
+
+.FF-eb-garamond-italic {
+	font-family: "EBGaramond";
+	font-style: italic;
+	font-weight: 400;
+}
+
+.FF-eb-garamond-regular {
+	font-family: "EBGaramond";
 	font-style: normal;
 	font-weight: 400;
 }
 
-
-
-.FF-eb-garamond-regular {
+@font-face {
 	font-family: "EBGaramond";
+	src: url("eb-garamond/EBGaramond-Regular.woff2") format("woff2");
 	font-style: normal;
 	font-weight: 400;
 }
@@ -20,14 +36,6 @@
 	font-weight: 400;
 }
 
-
-
-.FF-eb-garamond-italic {
-	font-family: "EBGaramond";
-	font-style: italic;
-	font-weight: 400;
-}
-
 @font-face {
 	font-family: "EBGaramond";
 	src: url("eb-garamond/EBGaramond-Bold.woff2") format("woff2");
@@ -35,25 +43,9 @@
 	font-weight: 700;
 }
 
-
-
-.FF-eb-garamond-bold {
-	font-family: "EBGaramond";
-	font-style: normal;
-	font-weight: 700;
-}
-
 @font-face {
 	font-family: "EBGaramond";
 	src: url("eb-garamond/EBGaramond-BoldItalic.woff2") format("woff2");
-	font-style: italic;
-	font-weight: 700;
-}
-
-
-
-.FF-eb-garamond-bold-italic {
-	font-family: "EBGaramond";
 	font-style: italic;
 	font-weight: 700;
 }

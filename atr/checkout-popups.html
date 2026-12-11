@@ -1,0 +1,53 @@
+<template id="checkout-dialog">
+	<dialog class="checkout-overlay" aria-labelledby="checkout-title">
+		<div class="checkout-box">
+			<button type="button" class="button-checkout-close" aria-label="Close"></button>
+			<div class="checkout-content">
+				<h2 id="checkout-title" tabindex="-1"></h2>
+				<div class="checkout-license" data-phone-warning>
+					<p><b>It looks like you’re using a phone right now.</b></p>
+					<p>I just want to give you a heads-up that the download goes directly to your device, not like an email or something, so if you download it here on your phone it might be a bit hard to get onto a computer.</p>
+					<p class="checkout-license-read">If that’s okay with you, feel free to continue.</p>
+					<button type="button" class="button-checkout-agree">I understand, let me continue!</button>
+				</div>
+				<div class="checkout-license" data-license>
+					<p>By downloading the font, you agree to the terms of the <a data-open-license href="license/sil-open-font-license.html" target="_blank" rel="noopener">SIL Open Font License</a><a data-paid-license href="license/atr-font-license.html" target="_blank" rel="noopener">American Type Revival Paid Font License</a>.</p>
+					<p data-paid-license>You can use the purchased font for either individual or group use, but not both:</p>
+					<dl class="checkout-license-uses">
+						<dt data-open-license><span class="checkout-license-manicule" aria-hidden="true">☞</span>What you can do</dt>
+						<dd data-open-license>Use the font for as many projects as you want. You can also redistribute or modify it.</dd>
+						<dt data-open-license><span class="checkout-license-manicule" aria-hidden="true">☞</span>What you can’t do</dt>
+						<dd data-open-license>Sell the font on its own or use the same font name for a modified version without permission.</dd>
+						<dt data-paid-license><span class="checkout-license-manicule" aria-hidden="true">☞</span>Individual use</dt>
+						<dd data-paid-license>Only <b>one person</b> can use the font, for as many projects as they want.</dd>
+						<dt data-paid-license><span class="checkout-license-manicule" aria-hidden="true">☞</span>Group use</dt>
+						<dd data-paid-license>Any number of people can use the font for <b>one shared project</b>.</dd>
+					</dl>
+					<p class="checkout-license-read"><span data-paid-license>A second use case requires a second purchase. </span>Please read the <a data-full-license target="_blank" rel="noopener">full license</a> before continuing.</p>
+					<button type="button" class="button-checkout-agree">I agree to the terms of the license!</button>
+					<p class="checkout-license-note">You are agreeing to the full license, not the summary overview.</p>
+				</div>
+			</div>
+		</div>
+	</dialog>
+</template>
+
+<template id="checkout-payment">
+	<p class="checkout-price"><span data-currency-symbol></span><input type="text" inputmode="decimal" autocomplete="off" class="checkout-amount-input"><span data-currency-code></span><span class="button-checkout-more" role="button" tabindex="0" data-custom="or&nbsp;custom">or&nbsp;more</span></p>
+	<div class="checkout-hint">
+		<div class="checkout-hint-inner">
+			<p data-ok="Type in a custom amount" data-low="below the {minimum} minimum" data-high="Too high" data-empty="Enter an amount"></p>
+		</div>
+	</div>
+	<div class="button-group-checkout-wrap">
+		<div class="button-group-checkout"></div>
+		<a class="button-download button-checkout-free-download">Download for Free</a>
+		<div class="checkout-block"></div>
+	</div>
+	<p class="checkout-status"
+		data-unconfigured="Checkout isn’t set up yet."
+		data-loading="Loading PayPal…"
+		data-error="Something went wrong with PayPal. You haven’t been charged – please try again."
+		data-approved="Thank you! Taking you to your download…"
+		data-unavailable="Couldn’t load PayPal. Check your connection and try again."></p>
+</template>

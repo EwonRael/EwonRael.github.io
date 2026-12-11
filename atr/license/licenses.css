@@ -6,35 +6,11 @@ body {
 	color: #202020;
 }
 
-.license-page #logo {
-	--logo-title-offset: -44px;
-	position: sticky;
-	top: calc(50px - var(--logo-title-offset));
-	left: auto;
-	transform: translateY(var(--logo-title-offset));
-	margin-top: var(--license-title-spacing);
-	margin-bottom: -300px;
-	margin-left: max(calc(50% - 50vw - 200px), calc(50% - 700px));
-	opacity: 0.2;
-}
-
-main {
-	max-width: 68ch;
-	margin-inline: auto;
-	font: 16px/1.6 "SilkRemingtonTypewriter", monospace;
-	overflow-wrap: break-word;
-}
-
 h1,
 h2 {
 	font-family: "EBGaramond", Georgia, serif;
 	line-height: 1.1;
 	text-wrap: balance;
-}
-
-.license-title {
-	margin: 0 0 var(--license-title-spacing);
-	text-align: center;
 }
 
 h1,
@@ -65,10 +41,6 @@ h2 a {
 	text-decoration: none;
 }
 
-a {
-	color: inherit;
-}
-
 a:hover,
 h2 a:focus-visible {
 	color: #1f3f66;
@@ -93,41 +65,20 @@ h2 a:is(:hover, :focus-visible)::before {
 	line-height: 1;
 }
 
+a {
+	color: inherit;
+}
+
+main {
+	max-width: 68ch;
+	margin-inline: auto;
+	font: 16px/1.6 "SilkRemingtonTypewriter", monospace;
+	overflow-wrap: break-word;
+}
+
 .copyright {
 	margin: 0 0 2em;
 	font-size: 14px;
-}
-
-.version,
-.end {
-	text-align: center;
-}
-
-.preamble {
-	font-family: "EBGaramond", Georgia, serif;
-}
-
-.license-page .preamble h2 {
-	margin-bottom: 0;
-	line-height: 1.5;
-}
-
-.license-page .preamble h2 + p {
-	margin-top: 0;
-}
-
-.version {
-	margin: 0.75em 0 0;
-}
-
-.title-ornament,
-.end {
-	color: #1f3f66;
-	font-family: "EBGaramond", Georgia, serif;
-}
-
-.title-ornament {
-	font-size: 0.66em;
 }
 
 .end {
@@ -140,7 +91,29 @@ h2 a:is(:hover, :focus-visible)::before {
 	text-indent: -3ch;
 }
 
-.plaintext-note {
+.license-page #logo {
+	--logo-title-offset: -44px;
+	position: sticky;
+	top: calc(50px - var(--logo-title-offset));
+	left: auto;
+	transform: translateY(var(--logo-title-offset));
+	margin-top: var(--license-title-spacing);
+	margin-bottom: -300px;
+	margin-left: max(calc(50% - 50vw - 200px), calc(50% - 700px));
+	opacity: 0.2;
+}
+
+.license-page .preamble h2 {
+	margin-bottom: 0;
+	line-height: 1.5;
+}
+
+.license-page .preamble h2 + p {
+	margin-top: 0;
+}
+
+.license-title {
+	margin: 0 0 var(--license-title-spacing);
 	text-align: center;
 }
 
@@ -158,4 +131,31 @@ h2 a:is(:hover, :focus-visible)::before {
 	font: inherit;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
+}
+
+.plaintext-note {
+	text-align: center;
+}
+
+.preamble {
+	font-family: "EBGaramond", Georgia, serif;
+}
+
+.title-ornament,
+.end {
+	color: #1f3f66;
+	font-family: "EBGaramond", Georgia, serif;
+}
+
+.title-ornament {
+	font-size: 0.66em;
+}
+
+.version,
+.end {
+	text-align: center;
+}
+
+.version {
+	margin: 0.75em 0 0;
 }

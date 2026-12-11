@@ -12,7 +12,7 @@ document.querySelectorAll("[data-info], [data-info-template]").forEach(trigger =
 			const template = document.getElementById(trigger.dataset.infoTemplate)
 			document.getElementById("info-text").replaceChildren(template.content.cloneNode(true))
 		} else if (document.getElementById("info-text")) {
-			document.getElementById("info-text").textContent = "Return to main page."
+			document.getElementById("info-text").textContent = "Return to home page."
 		}
 		infoBox.style.display = "block"
 	})

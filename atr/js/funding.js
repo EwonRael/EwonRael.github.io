@@ -55,7 +55,7 @@ function setupLockedButton(button) {
 		button.classList.remove("shake")
 		void button.offsetWidth
 		button.classList.add("shake")
-		const row = button.closest(".series-buttons")
+		const row = button.closest(".button-group-series")
 		if (row.querySelector(".locked-message")) return
 		row.classList.add("has-locked-message")
 		const message = document.createElement(window.region.cuba ? "p" : "a")
@@ -75,7 +75,7 @@ function setupLockedButton(button) {
 
 function renderBuyButtons() {
 	if (!window.region.cuba) return
-	document.querySelectorAll(".buy-button").forEach(button => {
+	document.querySelectorAll(".button-buy").forEach(button => {
 		if (!button.dataset.wired) {
 			button.dataset.wired = "true"
 			setupLockedButton(button)
@@ -96,7 +96,7 @@ function renderButtons() {
 		button.classList.toggle("locked", locked)
 		button.setAttribute("aria-disabled", locked)
 		if (!locked && !window.region.cuba) {
-			const row = button.closest(".series-buttons")
+			const row = button.closest(".button-group-series")
 			row.querySelector(".locked-message")?.remove()
 			row.classList.remove("has-locked-message")
 		}
